@@ -1,0 +1,122 @@
+
+import java.util.Scanner;
+
+public class ArrayProgram {
+
+    static Scanner sc = new Scanner(System.in);
+    static int A[];
+    static int n;
+
+    // (a) Input array elements
+    static void input() {
+        System.out.print("Enter size of array: ");
+        n = sc.nextInt();
+
+        A = new int[n];
+
+        System.out.println("Enter array elements:");
+
+        for (int i = 0; i < n; i++) {
+            A[i] = sc.nextInt();
+        }
+
+        System.out.println("Original Array:");
+
+        for (int i = 0; i < n; i++) {
+            System.out.print(A[i] + " ");
+        }
+
+        System.out.println();
+    }
+
+    // (b) Bubble Sort in ascending order
+    static void bubble() {
+        for (int i = 0; i < n - 1; i++) {
+
+            for (int j = 0; j < n - 1 - i; j++) {
+
+                if (A[j] > A[j + 1]) {
+
+                    int temp = A[j];
+                    A[j] = A[j + 1];
+                    A[j + 1] = temp;
+                }
+            }
+        }
+
+        System.out.println("Sorted Array:");
+
+        for (int i = 0; i < n; i++) {
+            System.out.print(A[i] + " ");
+        }
+
+        System.out.println();
+    }
+
+    // (c) Binary Search
+    static void binary() {
+        System.out.print("Enter element to search: ");
+        int key = sc.nextInt();
+
+        int low = 0;
+        int high = n - 1;
+        int mid;
+        boolean found = false;
+
+        while (low <= high) {
+
+            mid = (low + high) / 2;
+
+            if (A[mid] == key) {
+                System.out.println("Element found at position " + (mid + 1));
+                found = true;
+                break;
+            }
+            else if (A[mid] < key) {
+                low = mid + 1;
+            }
+            else {
+                high = mid - 1;
+            }
+        }
+
+        if (!found) {
+            System.out.println("Element not found.");
+        }
+    }
+
+    // (d) Sum of even and odd elements
+    static void sum() {
+        int evenSum = 0;
+        int oddSum = 0;
+
+        System.out.println("Sorted Array:");
+
+        for (int i = 0; i < n; i++) {
+
+            System.out.print(A[i] + " ");
+
+            if (A[i] % 2 == 0) {
+                evenSum = evenSum + A[i];
+            }
+            else {
+                oddSum = oddSum + A[i];
+            }
+        }
+
+        System.out.println();
+
+        System.out.println("Sum of even elements = " + evenSum);
+        System.out.println("Sum of odd elements = " + oddSum);
+    }
+
+    // Main method
+    public static void main(String[] args) {
+
+        input();
+        bubble();
+        binary();
+        sum();
+
+    }
+}
